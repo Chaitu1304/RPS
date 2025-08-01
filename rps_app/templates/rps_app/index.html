@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Start Game</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'rps_app/styles.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Rock Paper Scissors</h1>
+        <form method="POST" action="{% url 'start_game' %}">
+            {% csrf_token %}
+            <label>Enter your name:</label>
+            <input type="text" name="username" required><br><br>
+
+            <label>Number of Rounds:</label>
+            <input type="number" name="rounds" min="1" required><br><br>
+
+            <button type="submit" class="start-btn">Start Game</button>
+        </form>
+    </div>
+</body>
+</html>

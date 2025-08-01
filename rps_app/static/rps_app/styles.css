@@ -1,0 +1,153 @@
+/* styles.css */
+
+/* Global Styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: #ffffff;
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+}
+
+h1, h2, h3 {
+    margin: 10px 0;
+    font-weight: 600;
+}
+
+h1 {
+    font-size: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+p {
+    font-size: 1rem;
+    margin: 10px 0;
+}
+
+.outcome {
+    font-size: 1.5rem;
+    color: #4CAF50;
+    margin: 20px 0;
+}
+
+.final {
+    font-size: 1.8rem;
+    color: #FF5722;
+    margin-top: 30px;
+}
+
+.score {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.choice-form {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: bold;
+    background-color: #4285F4;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 120px;
+}
+
+.btn:hover {
+    background-color: #357ae8;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.reset-link {
+    display: block;
+    margin-top: 30px;
+    color: #555;
+    text-decoration: underline;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.reset-link:hover {
+    color: #000;
+}
+
+/* Start Game Button */
+.start-btn {
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.start-btn:hover {
+    background-color: #43a047;
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+/* Add to your existing styles */
+.choice-form button {
+    transition: transform 0.2s ease;
+}
+
+.choice-form button:active {
+    transform: scale(1.1);
+    animation: flash 0.3s ease-in-out;
+}
+
+@keyframes flash {
+    0% { background-color: #fdf6e3; }
+    50% { background-color: #ffe066; }
+    100% { background-color: #fdf6e3; }
+}
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.history-table th, .history-table td {
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.history-table th {
+    background-color: #f0f0f0;
+    font-weight: bold;
+}
+

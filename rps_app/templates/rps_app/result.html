@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'rps_app/styles.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Round {{ round }} of {{ total_rounds }}</h1>
+
+        {% if player_choice %}
+            <p><strong>{{ username }}</strong>, you chose: {{ player_choice }}
+                {% if player_choice == "rock" %}🪨{% elif player_choice == "paper" %}📄{% elif player_choice == "scissors" %}✂️{% endif %}
+            </p>
+            <p>Computer chose: {{ computer_choice }}
+                {% if computer_choice == "rock" %}🪨{% elif computer_choice == "paper" %}📄{% elif computer_choice == "scissors" %}✂️{% endif %}
+            </p>
+            <h2 class="outcome">{{ outcome }}</h2>
+        {% else %}
+            <p>Hello <strong>{{ username }}</strong>, make your move to start round {{ round }}!</p>
+        {% endif %}
+
+        <hr>
+
+        <h3>Score</h3>
+        <p class="score">👤 You: {{ user_score }} | 🤖 Computer: {{ computer_score }}</p>
+
+        {% if history %}
+            <h3>📜 Game History</h3>
+            <table class="history-table">
+                <tr>
+                    <th>Round</th>
+                    <th>You</th>
+                    <th>Computer</th>
+                    <th>Result</th>
+                </tr>
+                {% for round in history %}
+                <tr>
+                    <td>{{ round.round }}</td>
+                    <td>
+                        {{ round.player_choice }}
+                        {% if round.player_choice == "rock" %}🪨
+                        {% elif round.player_choice == "paper" %}📄
+                        {% elif round.player_choice == "scissors" %}✂️
+                        {% endif %}
+                    </td>
+                    <td>
+                        {{ round.computer_choice }}
+                        {% if round.computer_choice == "rock" %}🪨
+                        {% elif round.computer_choice == "paper" %}📄
+                        {% elif round.computer_choice == "scissors" %}✂️
+                        {% endif %}
+                    </td>
+                    <td>{{ round.outcome }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+
+        {% if game_over %}
+            <h2 class="final">{{ final_winner }}</h2>
+            <a href="{% url 'reset' %}" class="btn">Start New Game</a>
+        {% else %}
+            <form action="{% url 'result' %}" method="POST" class="choice-form">
+                {% csrf_token %}
+                <button name="choice" value="rock" class="btn">🪨 Rock</button>
+                <button name="choice" value="paper" class="btn">📄 Paper</button>
+                <button name="choice" value="scissors" class="btn">✂️ Scissors</button>
+            </form>
+        {% endif %}
+
+        <a href="{% url 'reset' %}" class="reset-link">Reset Anytime</a>
+    </div>
+
+    <audio id="win-sound" src="{% static 'rps_app/sounds/win.mp3' %}" preload="auto"></audio>
+    <audio id="lose-sound" src="{% static 'rps_app/sounds/lose.mp3' %}" preload="auto"></audio>
+    <audio id="draw-sound" src="{% static 'rps_app/sounds/draw.mp3' %}" preload="auto"></audio>
+
+    {% if game_over %}
+    <script>
+        window.addEventListener('DOMContentLoaded', function () {
+            const finalOutcome = "{{ final_winner|lower|default:'' }}";
+
+            if (finalOutcome.includes("you won")) {
+                document.getElementById('win-sound').play();
+            } else if (finalOutcome.includes("computer won")) {
+                document.getElementById('lose-sound').play();
+            } else if (finalOutcome.includes("draw")) {
+                document.getElementById('draw-sound').play();
+            }
+        });
+    </script>
+    {% endif %}
+</body>
+</html>

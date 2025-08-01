@@ -1,0 +1,8 @@
+# rps_project/urls.py
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('rps_app.urls')),  # ✅ this includes your app's URLs
+]
